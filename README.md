@@ -9,7 +9,6 @@ This project demonstrates the fundamentals of **Data Engineering** — data extr
 ### 🧱 Tech Stack
 - **Programming:** Python (Pandas, SQLAlchemy)
 - **Database:** PostgreSQL
-- **Tools:** Docker (optional), Airflow (optional)
 - **Libraries:** pandas, sqlalchemy, psycopg2
 
 ---
@@ -49,3 +48,4 @@ CREATE DATABASE sales_db;
 
 # Run ETL script
 python etl_pipeline.py
+
