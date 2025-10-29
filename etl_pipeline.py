@@ -23,7 +23,7 @@ def transform_data(df):
     df['order_date'] = pd.to_datetime(df['order_date'], errors='coerce')
     df['total_amount'] = df['quantity'] * df['price']
     df.drop_duplicates(inplace=True)
-    print("✅ Transformed data — handled nulls, duplicates, and added total_amount.")
+    print("Transformed data — handled nulls, duplicates, and added total_amount.")
     return df
 
 def load_data(df):
@@ -34,14 +34,15 @@ def load_data(df):
     )
     engine = create_engine(conn_str)
     df.to_sql("sales_data", engine, if_exists="append", index=False)
-    print("✅ Data successfully loaded into PostgreSQL database.")
+    print("Data successfully loaded into PostgreSQL database.")
 
 def main():
-    print(f"\n🚀 ETL Pipeline started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+    print(f"\n ETL Pipeline started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
     df_raw = extract_data()
     df_clean = transform_data(df_raw)
     load_data(df_clean)
-    print(f"\n🎉 ETL Pipeline completed successfully!\n")
+    print(f"\n ETL Pipeline completed successfully!\n")
 
 if __name__ == "__main__":
+
     main()
